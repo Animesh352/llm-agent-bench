@@ -19,14 +19,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     run_parser.add_argument("--tasks", required=True, help="Path to JSONL benchmark tasks.")
     run_parser.add_argument(
         "--provider",
-        choices=["local"],
+        choices=["local", "anthropic", "openai"],
         default="local",
-        help="Model provider to use. Local is deterministic and requires no API keys.",
+        help="Model provider. 'local' is deterministic and requires no API keys.",
     )
     run_parser.add_argument(
         "--model",
         default="local-heuristic",
-        help="Model identifier recorded in the benchmark report.",
+        help="Model identifier. For Anthropic use e.g. claude-sonnet-4-6. For OpenAI use e.g. gpt-4o.",
     )
     run_parser.add_argument(
         "--runtime",
@@ -48,7 +48,14 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.command == "run":
-        provider = LocalHeuristicProvider()
+        if args.provider == "anthropic":
+            from llm_agent_bench.providers.anthropic_provider import AnthropicProvider
+            provider = AnthropicProvider()
+        elif args.provider == "openai":
+            from llm_agent_bench.providers.openai_provider import OpenAIProvider
+            provider = OpenAIProvider()
+        else:
+            provider = LocalHeuristicProvider()
         agents = CollaborativeWorkflow.default_agents(model=args.model)
         if args.runtime == "langgraph":
             from llm_agent_bench.orchestration.langgraph_workflow import LangGraphWorkflow
