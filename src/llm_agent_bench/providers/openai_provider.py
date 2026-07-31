@@ -22,14 +22,14 @@ class OpenAIProvider(ModelProvider):
         self.client = OpenAI()
 
     def generate(self, agent: AgentSpec, context: SharedContext) -> ModelResponse:
-        response = self.client.responses.create(
+        response = self.client.chat.completions.create(
             model=agent.model,
             temperature=agent.temperature,
-            input=[
+            messages=[
                 {"role": "system", "content": agent.instructions},
                 {"role": "user", "content": context.render_for_model()},
             ],
         )
-        text = getattr(response, "output_text", "")
+        text = response.choices[0].message.content or ""
         return ModelResponse(text=text, model=agent.model, usage={})
 
