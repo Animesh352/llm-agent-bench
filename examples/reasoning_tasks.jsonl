@@ -1,0 +1,4 @@
+{"id":"math-001","prompt":"What is 17 + 25? Return only the final number.","expected_answer":"42","metric":"numeric_match","metadata":{"category":"arithmetic","difficulty":"easy"}}
+{"id":"fact-001","prompt":"What is the capital of France? Return only the city name.","expected_answer":"Paris","metric":"exact_match","metadata":{"category":"knowledge","difficulty":"easy"}}
+{"id":"reason-001","prompt":"A customer says their invoice was paid but the dashboard still shows overdue. Name three investigation keywords the support team should check.","expected_answer":"payment, invoice, sync","metric":"keyword_coverage","metadata":{"category":"operations","difficulty":"medium"}}
+
