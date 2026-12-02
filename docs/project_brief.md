@@ -2,7 +2,7 @@
 
 ## Title
 
-Collaborative AI Benchmarking Platform
+LLM Agent Bench
 
 ## Problem
 
@@ -63,7 +63,3 @@ The upgraded industry stack includes:
 - Build a dashboard over the FastAPI and Postgres layer.
 - Add CI gates that block prompt changes when benchmark scores regress.
 - Add experiment configs for comparing OpenAI and Claude models side by side.
-
-## Resume Framing
-
-Built a collaborative AI benchmarking platform for evaluating multi-agent reasoning workflows across OpenAI, Claude, and local model providers. Designed the agent orchestration layer, context-sharing mechanism, task handoff protocol, and benchmark scoring pipeline to compare model performance on multi-step reasoning tasks.
